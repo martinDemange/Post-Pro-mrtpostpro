@@ -1,0 +1,105 @@
+Python script that translates a given .aptsource file to a .npy file that contains a progVecNum data type (see below for more information) and translates the progVecNum to G-code that will be written in a .MPF file.
+TEMPLATE :
+\tmain.py [OPTION] [FILE_1] ... [FILE_N] 
+
+OPTION :
+--APT-Prog-Gcode : 
+    DESCRIPTION : Translate an .aptsource file in a progVecNum, write a .npy file for the progVecNum, translate the progVecNum to G-code and write the output in a .MPF file.
+    TEMPLATE :
+        main.py --APT-Prog-Gcode [file_name_aptsource] [file_name_progvecnum] [file_name_gcode]
+    EXAMPLE :
+        main.py --APT-Prog-Gcode tests/aptsources/USINAGE1.aptsource TEST_USINAGE1.npy TEST_USINAGE1.MPF
+
+--APT-Gcode :
+    DESCRIPTION : Translate an .aptsource file in progVecNum, translate directly to G-code and write the output in a .MPF file.
+    TEMPLATE : 
+        main.py --APT-Gcode [file_name_aptsource] [file_name_gcode]
+    EXAMPLE : 
+        main.py --APT-to-Gcode tests/aptsources/USINAGE1.aptsource TEST_USINAGE1.mpf
+
+--APT-Prog :
+    DESCRIPTION : Translate a .aptsource file in a ProgVecNum and write the output in a .npy file.
+    TEMPLATE : 
+        main.py --APT-Prog [file_name_aptsource] [file_name_progvecnum]
+    EXAMPLE : 
+        main.py --APT-Prog tests/aptsources/USINAGE1.aptsource TEST_USINAGE1.npy
+
+--Prog-txt :
+    DESCRIPTION : Write a .txt file that contains the given progVecNum. NOTE : The name of the .txt file is based on the name of the given .npy file (eg: prog.npy -> prog.txt).
+    TEMPLATE : 
+        main.py --Prog-txt [file_name_progvecnum]
+    EXAMPLE : 
+        main.py --Prog-txt TEST_USINAGE1.npy
+
+--Prog-Gcode :
+    DESCRIPTION : Translate the given progVecNum in G-code and write the output in a .MPF file.
+    TEMPLATE :
+        main.py --Prog-Gcode [file_name_progvecnum] [file_name_gcode]
+    EXAMPLE : 
+        main.py --Prog-Gcode TEST_USINAGE1.npy TEST_USINAGE1.MPF
+
+-h | --help :
+    DESCRIPTION : Print the help notice.
+    TEMPLATE : 
+        main.py -h | --help
+    EXAMPLE : 
+        main.py -h | --help
+
+PROGVECNUM : 
+A ProgVecNum is a matrix of matrixes, where each matrixes contain one map, the map contain the value for one state of the machine.
+    Here the architecture of one progVecNum :
+      ProgVecNum = [
+        step1 -> [
+        {x, y, z, i, j, k}                                      # VecCoo
+        {G, oX,oY,oZ, oI, oJ, oK, s, F, Funit, R, Runit, c, l}  # VecState
+        {Id, Name, Mode, D, Cr, H, V, a, b, Th}                 # VecTool
+        {M, comment, print}                                     # VecInstruct
+        ]
+        step2 -> [
+        {x, y, z, i, j, k}                                      # VecCoo
+        {G, oX,oY,oZ, oI, oJ, oK, s, F, Funit, R, Runit, c, l}  # VecState
+        {Id, Name, Mode, D, Cr, H, V, a, b, Th}                 # VecTool
+        {M, comment, print}                                     # VecInstruct
+        ]
+        ...
+        stepN -> [
+        {x, y, z, i, j, k}                                      # VecCoo
+        {G, oX,oY,oZ, oI, oJ, oK, s, F, Funit, R, Runit, c, l}  # VecState
+        {Id, Name, Mode, D, Cr, H, V, a, b, Th}                 # VecTool
+        {M, comment, print}                                     # VecInstruct
+        ]
+    ]
+    The charecter in the arrays are the keys of the map, here the lexicon for each keys :
+         - x = coordinate x
+         - y = coordinate y
+         - z = coordinate z
+         - i = orientation i on x axis and z axis
+         - j = orientation j on y axis and z axis
+         - k = orientation k on x axis and y axis
+         - G = The G instruction number (machine instruction), if you don't want to print a G instruction for a step, set it to None.
+         - oX = coordinate origin x
+         - oY = coordinate origin y
+         - oZ = coordinate origin z
+         - oI = orientation origin i on origin x axis and origin z axis
+         - oJ = orientation origin j on origin y axis and origin z axis
+         - oK = orientation origin k on origin x axis and origin y axis
+         - s = clockwork or counterclockwork milling
+         - F = feedrate
+         - Funit = feedrate unit
+         - R = rotation speed
+         - Runit = rotation speed unit
+         - c = dynamic correction
+         - l = lubrication
+         - Id = tool id
+         - Name = tool name
+         - Mode = tool mode
+         - D = diameter of the tool
+         - Cr = corner radius of the tool
+         - H = horyzontal distance between radius center point and tool axis
+         - V = vertical distance between radius center point and cutter tip
+         - a = angle of cutter tip
+         - b = flank angle (beta angle)
+         - Th = tool height
+         - M = The M instruction number ( machine insruction), if you don't want to print a M instruction for a step, set it to None.
+         - comment = The string for a comment that will be printed in the G-code, set it to None if you don't want a comment.
+         - print = The string for a message that will be printed on the terminal of the machine, set it to None you don't want a message.

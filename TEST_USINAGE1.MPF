@@ -1,0 +1,55 @@
+N10 G90    ; Absolute positioning
+N20 
+N30 ; -----------------------------------------------------------------
+N40 ; Généré le jeudi 21 mai 2026 10:52:22
+N50 ; DELMIA APT VERSION 1.0
+N60 ; -----------------------------------------------------------------
+N70 MSG("programme de fabrication.1")
+N80 MSG("phase d'usinage.1")
+N90 MSG("phase d'usinage.1")
+N100 MSG("ncc-r1132100763415-00330971 - cellule de fabrication00330971")
+N110 MSG("operation name : changement outil.1")
+N120 MSG("début de génération de : changement outil.1")
+N130 ; TOOLCHANGEBEGINNING
+N140 G21    ; Set units to millimeters
+N150 G94    ; set feedrate unit to unit/min
+N160 F60000
+N170 G1 X0.000 Y0.000 Z100.000
+N180 G1 X0.000 Y0.000 Z100.000
+N190 G1 X0.000 Y0.000 Z100.000
+N200 G1 X0.000 Y0.000 Z100.000
+N210 T="K750D10"
+N220 M6 ; load tool K750D10
+N230 D10 ; load tool K750D10 with diameter 10
+N240 M9    ; Coolant OFF
+N250 ; TOOLCHANGEEND
+N260 MSG("fin de génération de : changement outil.1")
+N270 MSG("suivi de courbe.2")
+N280 MSG("operation name : suivi de courbe.2")
+N290 MSG("début de génération de : suivi de courbe.2")
+N300 G97 S70    ; Set rotation unit to Rotation Per Minute and the speed to 70.
+N310 M3    ; spindle ON, CW
+N320 S70
+N330 G3 X0.000 Y0.000 Z100.000 I0.000 J0.000 
+N340 G1 X110.000 Y65.248 Z50.000
+N350 F300
+N360 G1 X109.630 Y65.248 Z47.306
+N370 G1 X108.592 Y65.248 Z44.884
+N380 G1 X107.002 Y65.248 Z42.861
+N390 G1 X104.987 Y65.248 Z41.333
+N400 G1 X102.683 Y65.248 Z40.367
+N410 G1 X100.000 Y65.248 Z40.000
+N420 F1000
+N430 G2 X65.248 Y100.000 Z40.000 I0.000 J34.752 
+N440 F800
+N450 G1 X65.248 Y102.694 Z40.370
+N460 G1 X65.248 Y105.116 Z41.408
+N470 G1 X65.248 Y107.139 Z42.998
+N480 G1 X65.248 Y108.667 Z45.013
+N490 G1 X65.248 Y109.633 Z47.317
+N500 G1 X65.248 Y110.000 Z50.000
+N510 MSG("fin de génération de : suivi de courbe.2")
+N520 G1 X65.248 Y110.000 Z50.000
+N530 ; NC_END_MACRO
+N540 G1 X65.248 Y110.000 Z50.000
+N550 M30    ; End of program

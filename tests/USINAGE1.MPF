@@ -1,0 +1,41 @@
+; %_N_Phase_d'usinage_1_1_MPF
+N1 E_HEAD(3686399,65.248,65.248,40,109.63,110,50,71,17,5,45,0,1,,,1,7,0,0)
+; Programme de fabrication.1
+N2 G54
+N3 G642 ; lissage de la trajectoire
+N4 SOFT ; lissage de la vitesse
+N5 CUT2D
+ MSG("Programme de fabrication.1")
+ MSG("Phase d usinage.1")
+ MSG("Phase d usinage.1")
+ MSG("ncc-R1132100763415-00330971 - Cellule de fabrication00330971")
+ MSG("Début de génération de : Changement outil.1")
+N6 G53 G0 Z0 D0
+
+N7 T="K750D10"
+N8 M6
+N9 D1
+ MSG("Fin de génération de : Changement outil.1")
+ MSG("Suivi de courbe.2")
+; Suivi de courbe.2
+ MSG("Début de génération de : Suivi de courbe.2")
+N10 S70 M3
+N11 G0 X110 Y65.248
+N12 G0 Z50
+N13 G1 X109.63 Z47.306 F300
+N14 X108.592 Z44.884
+N15 X107.002 Z42.861
+N16 X104.987 Z41.333
+N17 X102.683 Z40.367
+N18 X100 Z40
+N19 G2 X65.248 Y100 I0 J34.752 F1000
+N20 G1 Y102.694 Z40.37 F800
+N21 Y105.116 Z41.408
+N22 Y107.139 Z42.998
+N23 Y108.667 Z45.013
+N24 Y109.633 Z47.317
+N25 Y110 Z50
+ MSG("Fin de génération de : Suivi de courbe.2")
+N26 M5
+N27 G53 G0 Z0 D0
+N28M30 ;#SM
